@@ -8,14 +8,14 @@ export type Project = {
   serviceLine: string;
   summary: string;
   description: string;
-  media: MediaItem[]; // home: usa as 5 primeiras | página interna: até 18
+  media: MediaItem[]; // home: usa as 5 primeiras | página interna: até 21
   sections?: { title: string; paragraphs: string[] }[];
   credits?: { role: string; name: string; href?: string }[];
   closing?: string;
 };
 
 export const STRIP_LIMIT = 5;
-export const PROJECT_LIMIT = 18;
+export const PROJECT_LIMIT = 21;
 
 const nflProject: Project = {
   slug: 'projeto-2',
@@ -57,6 +57,11 @@ const patersonProject: Project = {
     { role: 'Photography', name: 'Robson Saka' },
   ],
   media: [
+    'pt_estampa_2.jpg',
+    'pt_estampa_3.jpg',
+    'pt_estampa_4.jpg',
+    'pt_estampa.jpg',
+    'pt_estampa_5.jpg',
     'ps_01.jpg',
     'ps_02.jpg',
     'ps_03.jpg',
@@ -96,6 +101,7 @@ const dodProject: Project = {
     ...[
       'dod_12.jpg',
       'dod_13.jpg',
+      'dod_16.jpg',
       'dod_14.jpg',
       'dod_1.jpg',
       'dod_2.jpg',
@@ -107,7 +113,6 @@ const dodProject: Project = {
       'dod_8.jpg',
       'dod_11.jpg',
       'dod_15.jpg',
-      'dod_16.jpg',
     ].map((filename) => ({ type: 'image' as const, src: `/projetos/Dod/${filename}` })),
     { type: 'video', src: '/projetos/Dod/dod_gif.mp4' },
   ],
@@ -154,50 +159,52 @@ const dionisioProject: Project = {
   ],
 };
 
+const salProject: Project = {
+  slug: 'sal-garopaba',
+  title: 'Oceane-se',
+  client: 'S.A.L Garopaba',
+  services: ['Graphic Design', 'Illustration', 'Creative Copy'],
+  serviceLine: 'Graphic Design, Illustration & Creative Copy',
+  summary: 'Onde o rio encontra o mar, novas paisagens e possibilidades surgem.',
+  description:
+    'Foi a partir dessa ideia que desenvolvemos a coleção para a SAL Garopaba. Guiado pelo conceito “Oceane-se”, o projeto é um convite à transformação: abraçar a própria natureza, acolher o desconhecido e permitir-se transbordar.\n\nCom mais de 12 anos de trajetória, a marca já faz parte da identidade de Garopaba. Nossa proposta foi traduzir essa essência em uma coleção de estampas que conecta mar, memória e natureza por meio de uma linguagem gráfica contemporânea.',
+  sections: [
+    {
+      title: 'Linguagem Visual',
+      paragraphs: [
+        'A coleção foi construída por meio da combinação de diferentes técnicas gráficas, buscando criar uma linguagem visual orgânica e autoral. Ilustrações, lettering, colagens e experimentações com scanner foram utilizadas para explorar texturas, formas e imperfeições que remetem ao encontro entre o rio e o mar.',
+        'Cada elemento foi desenvolvido para ampliar o conceito da coleção, transformando referências naturais em composições gráficas que equilibram expressão manual e refinamento visual.',
+      ],
+    },
+  ],
+  credits: [
+    { role: 'Designed by', name: 'analographic.co', href: 'https://www.instagram.com/analographic.co/' },
+    { role: 'Graphic Design', name: 'Rob Abreu' },
+    { role: 'Illustration & Creative Copy', name: 'Rob Abreu' },
+    { role: 'Photography / Videos', name: 'Studio Enredo' },
+  ],
+  closing: 'Thank you!',
+  media: [
+    {
+      type: 'video',
+      src: '/projetos/sal/Filme%20SAL%20Oceane_se%20horizontal.mp4',
+      poster: '/projetos/sal/CAPA_08.png',
+    },
+    { type: 'image', src: '/projetos/sal/capa_1.png' },
+    ...Array.from({ length: 13 }, (_, i) => ({
+      type: 'image' as const,
+      src: `/projetos/sal/CAPA_${String(i + 1).padStart(2, '0')}.png`,
+    })),
+    { type: 'image', src: '/projetos/sal/behance-sal.gif' },
+  ],
+};
+
 export const projects: Project[] = [
-  {
-    slug: 'sal-garopaba',
-    title: 'Oceane-se',
-    client: 'S.A.L Garopaba',
-    services: ['Graphic Design', 'Illustration', 'Creative Copy'],
-    serviceLine: 'Graphic Design, Illustration & Creative Copy',
-    summary: 'Onde o rio encontra o mar, novas paisagens e possibilidades surgem.',
-    description:
-      'Foi a partir dessa ideia que desenvolvemos a coleção para a SAL Garopaba. Guiado pelo conceito “Oceane-se”, o projeto é um convite à transformação: abraçar a própria natureza, acolher o desconhecido e permitir-se transbordar.\n\nCom mais de 12 anos de trajetória, a marca já faz parte da identidade de Garopaba. Nossa proposta foi traduzir essa essência em uma coleção de estampas que conecta mar, memória e natureza por meio de uma linguagem gráfica contemporânea.',
-    sections: [
-      {
-        title: 'Linguagem Visual',
-        paragraphs: [
-          'A coleção foi construída por meio da combinação de diferentes técnicas gráficas, buscando criar uma linguagem visual orgânica e autoral. Ilustrações, lettering, colagens e experimentações com scanner foram utilizadas para explorar texturas, formas e imperfeições que remetem ao encontro entre o rio e o mar.',
-          'Cada elemento foi desenvolvido para ampliar o conceito da coleção, transformando referências naturais em composições gráficas que equilibram expressão manual e refinamento visual.',
-        ],
-      },
-    ],
-    credits: [
-      { role: 'Designed by', name: 'analographic.co', href: 'https://www.instagram.com/analographic.co/' },
-      { role: 'Graphic Design', name: 'Rob Abreu' },
-      { role: 'Illustration & Creative Copy', name: 'Rob Abreu' },
-      { role: 'Photography / Videos', name: 'Studio Enredo' },
-    ],
-    closing: 'Thank you!',
-    media: [
-      {
-        type: 'video',
-        src: '/projetos/sal/Filme%20SAL%20Oceane_se%20horizontal.mp4',
-        poster: '/projetos/sal/CAPA_08.png',
-      },
-      { type: 'image', src: '/projetos/sal/capa_1.png' },
-      ...Array.from({ length: 13 }, (_, i) => ({
-        type: 'image' as const,
-        src: `/projetos/sal/CAPA_${String(i + 1).padStart(2, '0')}.png`,
-      })),
-      { type: 'image', src: '/projetos/sal/behance-sal.gif' },
-    ],
-  },
-  nflProject,
-  patersonProject,
-  dodProject,
   dionisioProject,
+  nflProject,
+  salProject,
+  dodProject,
+  patersonProject,
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

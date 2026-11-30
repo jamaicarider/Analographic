@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 const navigation = [
   { href: '/', label: 'Início' },
@@ -21,7 +22,16 @@ export default function Footer() {
       </div>
 
       <div className="footer-grid">
-        <Link href="/" className="footer-brand">Analographic</Link>
+        <Link href="/" className="footer-brand" aria-label="Analographic - início">
+          <Image
+            src="/logosfavicon/ARTE_ANIMADA_OFFLINE_GOODS.gif"
+            alt="Analographic"
+            width={2733}
+            height={495}
+            unoptimized
+            className="footer-brand-logo"
+          />
+        </Link>
         <div>
           <p className="footer-eyebrow">Navegação</p>
           <nav className="footer-nav" aria-label="Navegação do rodapé">
