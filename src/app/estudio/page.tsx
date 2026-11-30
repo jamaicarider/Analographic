@@ -125,8 +125,8 @@ export default function Estudio() {
 
       <section className="about-closing">
         <StudioImage
-          src="/imagesstudio/ROB%20FOR%20BIRDEN-26.jpg"
-          alt="Rob sentado no estúdio, com materiais de trabalho ao redor."
+          src="/logosfavicon/ARTE_ANIMADA_banner.gif"
+          alt="Banner animado Analographic."
           className="about-closing-image"
         />
         <p className="about-eyebrow">Vamos criar algo com significado?</p>

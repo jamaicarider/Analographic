@@ -11,7 +11,6 @@ export type Project = {
   media: MediaItem[]; // home: usa as 5 primeiras | página interna: até 21
   sections?: { title: string; paragraphs: string[] }[];
   credits?: { role: string; name: string; href?: string }[];
-  closing?: string;
 };
 
 export const STRIP_LIMIT = 5;
@@ -75,9 +74,6 @@ const patersonProject: Project = {
     'ps_10.jpg',
     'ps_11.jpg',
     'ps_12.jpg',
-    'ps_13.jpg',
-    'ps_14.jpg',
-    'ps_16.jpg',
   ].map((filename) => ({ type: 'image' as const, src: `/projetos/paterson/${filename}` })),
 };
 
@@ -183,7 +179,6 @@ const salProject: Project = {
     { role: 'Illustration & Creative Copy', name: 'Rob Abreu' },
     { role: 'Photography / Videos', name: 'Studio Enredo' },
   ],
-  closing: 'Thank you!',
   media: [
     {
       type: 'video',

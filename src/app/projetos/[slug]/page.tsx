@@ -37,7 +37,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               ))}
             </dl>
           )}
-          {project.closing && <p className="project-closing">{project.closing}</p>}
         </div>
       </section>
       {project.media.slice(0, PROJECT_LIMIT).map((m, i) => <Media key={i} item={m} className="full" />)}

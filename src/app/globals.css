@@ -86,7 +86,6 @@ img[src$="behance-sal.gif"] { background-color: #000; }
 .project-credits dt { margin: 0 0 4px; color: #777; }
 .project-credits dd { color: #111; }
 .project-credits dd a { text-decoration: underline; text-underline-offset: 3px; }
-.project-closing { margin-top: 32px; }
 .full { display: block; width: 100%; height: auto; margin: 0 auto; background: #fff; }
 .next { display: block; padding: 64px 24px; font-size: 18px; }
 @media (max-width: 700px) { .project-info { grid-template-columns: 1fr; gap: 28px; padding: 32px 16px 40px; } .project-credits { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; } .next { padding: 40px 16px; font-size: 16px; } }
