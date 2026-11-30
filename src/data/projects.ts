@@ -8,17 +8,14 @@ export type Project = {
   serviceLine: string;
   summary: string;
   description: string;
-  media: MediaItem[]; // home: usa as 5 primeiras | página interna: até 15
+  media: MediaItem[]; // home: usa as 5 primeiras | página interna: até 18
   sections?: { title: string; paragraphs: string[] }[];
   credits?: { role: string; name: string; href?: string }[];
   closing?: string;
 };
 
-// Sem "src" = bloco cinza de placeholder. Para usar mídia real: { type: 'image', src: '/projetos/x/1.jpg' }
-const ph = (n: number): MediaItem[] => Array.from({ length: n }, () => ({ type: 'image' as const }));
-
 export const STRIP_LIMIT = 5;
-export const PROJECT_LIMIT = 16;
+export const PROJECT_LIMIT = 18;
 
 const nflProject: Project = {
   slug: 'projeto-2',
@@ -96,15 +93,23 @@ const dodProject: Project = {
     { role: 'Model', name: 'Curadoria DOD Alfaiataria' },
   ],
   media: [
-    ...Array.from({ length: 8 }, (_, i) => ({
-      type: 'image' as const,
-      src: `/projetos/Dod/dod_${i + 1}.jpg`,
-    })),
+    ...[
+      'dod_12.jpg',
+      'dod_13.jpg',
+      'dod_14.jpg',
+      'dod_1.jpg',
+      'dod_2.jpg',
+      'dod_3.jpg',
+      'dod_4.jpg',
+      'dod_5.jpg',
+      'dod_6.jpg',
+      'dod_7.jpg',
+      'dod_8.jpg',
+      'dod_11.jpg',
+      'dod_15.jpg',
+      'dod_16.jpg',
+    ].map((filename) => ({ type: 'image' as const, src: `/projetos/Dod/${filename}` })),
     { type: 'video', src: '/projetos/Dod/dod_gif.mp4' },
-    ...Array.from({ length: 6 }, (_, i) => ({
-      type: 'image' as const,
-      src: `/projetos/Dod/dod_${i + 11}.jpg`,
-    })),
   ],
 };
 
@@ -127,13 +132,15 @@ const dionisioProject: Project = {
   ],
   media: [
     ...[
+      'jd_.jpg',
       'jd_0.jpg',
+      'jd_4.jpg',
       'jd_1.jpg',
       'jd_2.jpg',
       'jd_3.jpg',
-      'jd_4.jpg',
       'jd_5.jpg',
       'jd_6.jpg',
+      'jd_6_b.jpg',
       'jd_7.jpg',
       'jd_8.jpg',
       'jd_9.jpg',
