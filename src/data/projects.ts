@@ -42,17 +42,110 @@ const nflProject: Project = {
   })),
 };
 
-const placeholderProjects: Project[] = [1, 3, 4].map((n) => ({
-  slug: `projeto-${n}`,
-  title: `Projeto ${n}`,
-  client: `@cliente${n}`,
-  services: ['Branding', 'Web', 'Strategy'],
-  serviceLine: 'Digital Rebrand & User Experience',
-  summary: 'Resumo curto do projeto exibido na home. Substituir pelo texto real do cliente.',
+const patersonProject: Project = {
+  slug: 'projeto-3',
+  title: 'Paterson League',
+  client: 'Paterson League',
+  services: ['Creative Direction', 'Graphic Design', 'Illustration', 'Creative Copy', 'Product Development'],
+  serviceLine: 'Creative Direction, Graphic Design, Illustration, Creative Copy & Product Development',
+  summary: 'Coleção de tênis que equilibra referências clássicas e irreverência gráfica.',
   description:
-    'Descrição completa do projeto, exibida na página interna. Substituir pelo texto real, com contexto, desafio e entrega.',
-  media: ph(8),
-}));
+    'A partir do universo criativo da Paterson League, marca americana que explora o tênis como uma de suas principais referências, desenvolvemos uma coleção que traduz o esporte em uma linguagem gráfica própria.\n\nO projeto reúne estampas, shorts e bonés, explorando diferentes interpretações do imaginário do tênis. Entre gráficos de impacto, releituras de referências clássicas e intervenções de caráter mais ácido, buscamos equilibrar tradição e irreverência.\n\nCom uma paleta inspirada em tons naturais, a coleção estabelece uma estética esportiva atemporal, enquanto as composições gráficas adicionam personalidade e uma leitura contemporânea à identidade da marca.',
+  credits: [
+    { role: 'Designed by', name: 'analographic.co', href: 'https://www.instagram.com/analographic.co/' },
+    { role: 'Graphic Design', name: 'Rob Abreu' },
+    { role: 'Creative Direction', name: 'Rob Abreu' },
+    { role: 'Illustration & Creative Copy', name: 'Rob Abreu' },
+    { role: 'Product Development', name: 'Rob Abreu & Pedro Mota' },
+    { role: 'Photography', name: 'Robson Saka' },
+  ],
+  media: [
+    'ps_01.jpg',
+    'ps_02.jpg',
+    'ps_03.jpg',
+    'ps_3.jpg',
+    'ps_4.jpg',
+    'ps_5.jpg',
+    'ps_6.jpg',
+    'ps_7.jpg',
+    'ps_8.jpg',
+    'ps_9.jpg',
+    'ps_10.jpg',
+    'ps_11.jpg',
+    'ps_12.jpg',
+    'ps_13.jpg',
+    'ps_14.jpg',
+    'ps_16.jpg',
+  ].map((filename) => ({ type: 'image' as const, src: `/projetos/paterson/${filename}` })),
+};
+
+const dodProject: Project = {
+  slug: 'projeto-4',
+  title: 'DOD Alfaiataria',
+  client: 'DOD Alfaiataria',
+  services: ['Graphic Design', 'Illustration', 'Creative Copy', 'Product Development'],
+  serviceLine: 'Graphic Design, Illustration, Creative Copy & Product Development',
+  summary: 'Uma parceria criativa de estampas, grafismos e produtos para a DOD Alfaiataria.',
+  description:
+    'Uma parceria criativa que explora diferentes possibilidades dentro do universo da DOD Alfaiataria. Ao longo dos projetos, o estúdio desenvolveu uma variedade de soluções gráficas e visuais para a marca, incluindo estampas, grafismos para adesivos, rapports para tecidos e desenvolvimento gráfico de produtos.\n\nEntre os trabalhos, destacam-se projetos especiais, como uma cápsula inspirada na obra de Tarsila do Amaral, além de coleções regulares e produtos desenvolvidos para o cotidiano da marca. Um trabalho que conecta pesquisa visual, experimentação gráfica e desenvolvimento de produto em diferentes escalas.',
+  credits: [
+    { role: 'Designed by', name: 'analographic.co', href: 'https://www.instagram.com/analographic.co/' },
+    { role: 'Graphic Design', name: 'Rob Abreu' },
+    { role: 'Illustration & Creative Copy', name: 'Rob Abreu' },
+    { role: 'Photography', name: 'DOD Alfaiataria' },
+    { role: 'Model', name: 'Curadoria DOD Alfaiataria' },
+  ],
+  media: [
+    ...Array.from({ length: 8 }, (_, i) => ({
+      type: 'image' as const,
+      src: `/projetos/Dod/dod_${i + 1}.jpg`,
+    })),
+    { type: 'video', src: '/projetos/Dod/dod_gif.mp4' },
+    ...Array.from({ length: 6 }, (_, i) => ({
+      type: 'image' as const,
+      src: `/projetos/Dod/dod_${i + 11}.jpg`,
+    })),
+  ],
+};
+
+const dionisioProject: Project = {
+  slug: 'jovem-dionisio',
+  title: 'Ontem Eu Tinha Certeza, Hoje Eu Tenho Mais',
+  client: 'Jovem Dionisio',
+  services: ['Art Direction', 'Graphic Design', 'Illustration', 'Product Development'],
+  serviceLine: 'Art Direction, Graphic Design, Illustration & Product Development',
+  summary: 'Uma identidade visual que parte do figurino para construir o universo gráfico do álbum.',
+  description:
+    'Para o álbum “Ontem Eu Tinha Certeza, Hoje Eu Tenho Mais”, da banda Jovem Dionisio, desenvolvemos uma identidade visual que parte do figurino para construir todo o universo gráfico do projeto.\n\nO figurino foi pensado como ponto de partida dessa narrativa, com peças dinâmicas que permitem diferentes composições e combinações. Os acabamentos foram trabalhados manualmente, criando desgastes e marcas de uso que remetem ao ambiente de uma oficina e reforçam o conceito do projeto.\n\nA partir da ideia da oficina, surgiu também a referência à tartaruga, inspirada no nome fictício do espaço: Caldeiraria Tartaruga. Essa figura passou a integrar o imaginário visual do álbum, conectando figurino, conceito e linguagem gráfica.\n\nCom essas referências, desenvolvemos a identidade gráfica da banda, incluindo logos, assinatura visual e elementos gráficos próprios do álbum, criando uma linguagem que conecta todos os pontos do projeto.',
+  credits: [
+    { role: 'Designed by', name: 'analographic.co', href: 'https://www.instagram.com/analographic.co/' },
+    { role: 'Art Direction, Graphic Design & Illustration', name: 'Rob Abreu' },
+    { role: 'Creative Direction', name: 'Felipe Fonseca' },
+    { role: 'Creative Copy', name: 'Jovem Dionisio' },
+    { role: 'Product Development', name: 'Rob Abreu & Lorenza Oliveira' },
+    { role: 'Photography', name: 'Fernando Mendes' },
+  ],
+  media: [
+    ...[
+      'jd_0.jpg',
+      'jd_1.jpg',
+      'jd_2.jpg',
+      'jd_3.jpg',
+      'jd_4.jpg',
+      'jd_5.jpg',
+      'jd_6.jpg',
+      'jd_7.jpg',
+      'jd_8.jpg',
+      'jd_9.jpg',
+      'jd_11.jpg',
+      'jd_12.jpg',
+      'jd_13.jpg',
+      'jd_14.jpg',
+      'jd_15.jpg',
+    ].map((filename) => ({ type: 'image' as const, src: `/projetos/dionisio/${filename}` })),
+    { type: 'video', src: '/projetos/dionisio/jd_16.mp4', poster: '/projetos/dionisio/jd_0.jpg' },
+  ],
+};
 
 export const projects: Project[] = [
   {
@@ -95,7 +188,9 @@ export const projects: Project[] = [
     ],
   },
   nflProject,
-  ...placeholderProjects,
+  patersonProject,
+  dodProject,
+  dionisioProject,
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
