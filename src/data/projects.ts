@@ -52,7 +52,7 @@ const patersonProject: Project = {
     { role: 'Graphic Design', name: 'Rob Abreu' },
     { role: 'Creative Direction', name: 'Rob Abreu' },
     { role: 'Illustration & Creative Copy', name: 'Rob Abreu' },
-    { role: 'Product Development', name: 'Rob Abreu & Pedro Mota' },
+    { role: 'Product Development', name: 'Rob Abreu & Pedro Gurski' },
     { role: 'Photography', name: 'Robson Saka' },
   ],
   media: [
